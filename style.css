@@ -479,30 +479,38 @@ main.page-main {
   opacity: 1;
 }
 
+/*
+  草素材は 1900×1045（基準 1800×945 に対し左右+50 / 下+100）。
+  拡張前と同じ描画位置になるよう、基準キャンバス座標系で配置する。
+  回転支点は拡張キャンバス下端付近（表示領域より下）かつ各草の根元 COM。
+  left x≈1090/1900、right x≈1676/1900、y=100%（asset bottom）。
+*/
 .hero-anim__plant {
+  inset: auto;
+  top: 0;
+  left: calc(100% * -50 / 1800);
+  width: calc(100% * 1900 / 1800);
+  height: calc(100% * 1045 / 945);
+  max-width: none;
   z-index: 5;
+  object-fit: fill;
   transform-origin: 50% 100%;
   will-change: transform;
 }
 
 .hero-anim__plant--left {
   z-index: 5;
-  /* 内容 bbox 中心 x=1049 / 1800, 根元は下端 */
-  transform-origin: 58.28% 100%;
+  transform-origin: 57.4% 100%;
 }
 
 .hero-anim__plant--right {
   z-index: 6;
-  /* 内容 bbox 中心 x=1613 / 1800, 根元は下端 */
-  transform-origin: 89.61% 100%;
+  transform-origin: 88.2% 100%;
 }
 
-.hero-anim.is-active .hero-anim__plant--left {
-  animation: hero-plant-sway-left 4.8s ease-in-out infinite;
-}
-
+.hero-anim.is-active .hero-anim__plant--left,
 .hero-anim.is-active .hero-anim__plant--right {
-  animation: hero-plant-sway-right 5.6s ease-in-out infinite;
+  animation: hero-plant-sway 7s ease-in-out infinite;
 }
 
 @keyframes hero-clouds-scroll {
@@ -515,30 +523,17 @@ main.page-main {
   }
 }
 
-/* skewX: 下端を固定し、上部だけをわずかに横揺れ（rotate による下端露出を避ける） */
-@keyframes hero-plant-sway-left {
+/* 根元支点の rotate 振り子（左右同期・同じ風向き） */
+@keyframes hero-plant-sway {
   0%,
   100% {
-    transform: skewX(0deg);
+    transform: rotate(0deg);
   }
   25% {
-    transform: skewX(0.5deg);
+    transform: rotate(2deg);
   }
   75% {
-    transform: skewX(-0.5deg);
-  }
-}
-
-@keyframes hero-plant-sway-right {
-  0%,
-  100% {
-    transform: skewX(0deg);
-  }
-  25% {
-    transform: skewX(-0.5deg);
-  }
-  75% {
-    transform: skewX(0.5deg);
+    transform: rotate(-2deg);
   }
 }
 

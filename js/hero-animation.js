@@ -1,8 +1,9 @@
 /**
- * ホームヒーローアニメーション
- * - マント: 12コマ / 160ms（1.92s ループ）
- * - 雲・草木: CSS アニメーション（is-active 時のみ）
- * - prefers-reduced-motion / 読み込み失敗時は cape_01 静止画
+ * ホームヒーローアニメーション（hero-animation-v2）
+ * - マント: cape-01〜12 / 160ms（1.92s ループ）
+ * - 雲・草: CSS アニメーション（is-active 時のみ）
+ * - 草: 根元支点の rotate 振り子（左右同期 ±2deg / 7s）
+ * - prefers-reduced-motion / 読み込み失敗時は fallback.png 静止画
  * - 全レイヤーの load+decode と初期マント描画後にのみ is-ready へ切替
  */
 (function initHeroAnimation() {
