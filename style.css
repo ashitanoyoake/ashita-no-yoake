@@ -637,7 +637,7 @@ main.page-main {
   min-width: 0;
   display: flex;
   align-items: center;
-  padding: var(--space-md) var(--space-lg);
+  padding: 1.25rem 1.5rem;
   background-color: var(--color-white);
   border: 1px solid var(--color-cream-dark);
   border-radius: 2rem;
@@ -665,18 +665,75 @@ main.page-main {
   border-color: transparent transparent transparent var(--color-white);
 }
 
-.intro-speech .intro-text {
-  margin: 0;
+.intro-speech-body {
   width: 100%;
   min-width: 0;
+}
+
+.intro-greeting {
+  margin: 0 0 0.85rem;
+  font-family: var(--font-display);
+  font-size: clamp(1rem, calc((100cqi - 2.5rem) / 22), 1.15rem);
+  font-weight: 700;
+  line-height: 1.6;
+  text-align: center;
+  color: var(--color-text);
+}
+
+.intro-copy {
   color: var(--color-text-muted);
   font-size: clamp(0.875rem, calc((100cqi - 2.5rem) / 27), 1rem);
-  line-height: 1.75;
+  line-height: 1.8;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.intro-copy p {
+  margin: 0;
+  text-wrap: balance;
+}
+
+.intro-copy p + p {
+  margin-top: 0.75rem;
+}
+
+.intro-interests {
+  margin-top: 1rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--color-cream-dark);
   text-align: center;
 }
 
-.intro-text-line {
-  display: block;
+.intro-interests-heading {
+  margin: 0 0 0.65rem;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  color: var(--color-text);
+}
+
+.intro-interest-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.45rem 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.intro-interest-tags li {
+  display: inline-block;
+  padding: 0.28rem 0.7rem;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  color: var(--color-text);
+  background-color: var(--color-cream);
+  border: 1px solid var(--color-cream-dark);
+  border-radius: 0.45rem;
 }
 
 .intro-profile {
@@ -2927,11 +2984,15 @@ a.blog-category-button {
 
   .intro-speech {
     width: 100%;
-    padding: var(--space-md);
+    padding: 1.1rem 1.15rem;
     border-radius: 1.5rem;
   }
 
-  .intro-speech .intro-text {
+  .intro-greeting {
+    font-size: 1rem;
+  }
+
+  .intro-copy {
     font-size: 0.875rem;
   }
 
