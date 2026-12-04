@@ -3,6 +3,7 @@
  * - マント: 12コマ / 160ms（1.92s ループ）
  * - 雲・草木: CSS アニメーション（is-active 時のみ）
  * - prefers-reduced-motion / 読み込み失敗時は cape_01 静止画
+ * - 全レイヤーの load+decode と初期マント描画後にのみ is-ready へ切替
  */
 (function initHeroAnimation() {
   const root = document.querySelector("[data-hero-anim]");
@@ -11,6 +12,7 @@
   }
 
   const stage = root.querySelector(".hero-anim__stage");
+  const fallback = root.querySelector(".hero-anim__fallback");
   const capeFrames = Array.from(root.querySelectorAll(".hero-anim__cape-frame"));
   const layerImages = Array.from(
     root.querySelectorAll(
@@ -31,8 +33,10 @@
   let running = false;
   let inView = true;
   let pageVisible = document.visibilityState !== "hidden";
+  let revealToken = 0;
 
   function showFallbackOnly() {
+    revealToken += 1;
     root.classList.remove("is-ready", "is-active");
     stage.hidden = true;
     stopCape();
@@ -127,16 +131,43 @@
     });
   }
 
-  Promise.all(layerImages.map(preload))
+  /**
+   * フォールバックの下でステージを準備し、1フレーム描画後に切替する。
+   * stage が fallback より前面に出てマント無しキャラが一瞬見えるのを防ぐ。
+   */
+  function revealStageWhenPainted() {
+    if (reduceMotion.matches) {
+      showFallbackOnly();
+      return;
+    }
+
+    const token = revealToken + 1;
+    revealToken = token;
+
+    paintCape(0);
+    stage.hidden = false;
+
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => {
+        if (token !== revealToken || reduceMotion.matches) {
+          return;
+        }
+        const firstCape = capeFrames[0];
+        if (!(firstCape && firstCape.classList.contains("is-active") && firstCape.naturalWidth > 0)) {
+          showFallbackOnly();
+          return;
+        }
+        root.classList.add("is-ready");
+        updatePlayback();
+      });
+    });
+  }
+
+  const preloadTargets = fallback ? [fallback, ...layerImages] : layerImages;
+
+  Promise.all(preloadTargets.map(preload))
     .then(() => {
-      if (reduceMotion.matches) {
-        showFallbackOnly();
-        return;
-      }
-      stage.hidden = false;
-      root.classList.add("is-ready");
-      paintCape(0);
-      updatePlayback();
+      revealStageWhenPainted();
     })
     .catch(() => {
       showFallbackOnly();

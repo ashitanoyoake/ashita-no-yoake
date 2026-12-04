@@ -2,7 +2,7 @@
  * ブログ共通ユーティリティ
  */
 (function (global) {
-  const DEFAULT_THUMBNAIL = "images/guide/blog.jpg";
+  const DEFAULT_THUMBNAIL = "images/guide/blog.png";
   const DEFAULT_CATEGORY = "未分類";
 
   /**

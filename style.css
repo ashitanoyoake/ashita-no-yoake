@@ -37,6 +37,15 @@
   box-sizing: border-box;
 }
 
+@keyframes nav-close-fade {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
 body {
   margin: 0;
   font-family: var(--font-body);
@@ -144,9 +153,13 @@ main.page-main {
 }
 
 .site-logo-icon {
-  width: 32px;
-  height: 32px;
+  width: 40px;
+  height: 40px;
   flex-shrink: 0;
+}
+
+.nav-item-icon {
+  display: none;
 }
 
 .nav-toggle {
@@ -353,7 +366,7 @@ main.page-main {
 
 .hero-anim__fallback {
   position: relative;
-  z-index: 1;
+  z-index: 3;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -371,6 +384,7 @@ main.page-main {
 /*
   内部ステージは 1800×945 座標系を維持し、横幅100%・下端基準で配置。
   外側（1024/360）より高いため、上部の青空だけがクリップされる。
+  is-ready まではフォールバック（完成静止画）の下に置き、不完全なレイヤー露出を防ぐ。
 */
 .hero-anim__stage {
   position: absolute;
@@ -380,8 +394,11 @@ main.page-main {
   width: 100%;
   aspect-ratio: 1800 / 945;
   height: auto;
-  z-index: 2;
+  z-index: 1;
   overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
 }
 
 .hero-anim__stage[hidden] {
@@ -390,6 +407,10 @@ main.page-main {
 
 .hero-anim.is-ready .hero-anim__stage {
   display: block !important;
+  z-index: 2;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
 }
 
 .hero-anim__layer,
@@ -604,62 +625,6 @@ main.page-main {
   background-color: var(--color-intro-bg);
 }
 
-.intro-sns {
-  text-align: center;
-}
-
-.intro-sns-card {
-  padding: var(--space-md) var(--space-md) var(--space-lg);
-  border: none;
-  border-radius: var(--radius);
-  background-color: var(--color-white);
-  container-type: inline-size;
-}
-
-.intro-sns-heading {
-  display: inline-block;
-  font-family: var(--font-display);
-  font-size: 0.95rem;
-  letter-spacing: 0.12em;
-  margin: 0 0 var(--space-md);
-  padding: 0.45rem 1.35rem;
-  color: var(--color-text);
-  background-color: var(--color-cream);
-  border: 1px solid var(--color-cream-dark);
-  border-radius: var(--radius);
-}
-
-.intro-sns .sns-list {
-  display: flex;
-  flex-wrap: nowrap;
-  justify-content: center;
-  align-items: flex-start;
-  width: 100%;
-  gap: 3rem;
-}
-
-.intro-sns .sns-list li {
-  flex: 0 0 auto;
-  min-width: 5.5rem;
-}
-
-.intro-sns .sns-link {
-  width: auto;
-}
-
-.intro-sns .sns-icon {
-  width: 72px;
-  height: 72px;
-  margin-inline: auto;
-  margin-bottom: var(--space-xs);
-}
-
-.intro-sns .sns-label {
-  display: block;
-  font-size: 0.875rem;
-  line-height: 1.4;
-}
-
 .intro-dialogue {
   display: flex;
   align-items: stretch;
@@ -742,48 +707,67 @@ main.page-main {
 /* ========================================
    ページトップへ戻るボタン
    ======================================== */
-.page-top-button {
+.back-to-top {
   position: fixed;
-  right: var(--space-md);
-  bottom: var(--space-md);
+  right: 1.1rem;
+  bottom: calc(1.1rem + env(safe-area-inset-bottom, 0px));
   z-index: 100;
-  padding: 0.6rem 0.9rem;
-  font-family: var(--font-body);
-  font-size: 0.8125rem;
-  line-height: 1;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: 3px;
+  width: 56px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
   color: var(--color-text);
-  background-color: var(--color-white);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
+  text-decoration: none;
   cursor: pointer;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transform: translateY(0.5rem);
-  transition:
-    opacity 0.3s ease,
-    visibility 0.3s ease,
-    transform 0.3s ease,
-    color 0.2s ease,
-    border-color 0.2s ease;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
 }
 
-.page-top-button.is-visible {
+.back-to-top.is-visible {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
-  transform: translateY(0);
 }
 
-.page-top-button:hover {
-  color: var(--color-accent);
-  border-color: var(--color-accent);
+.back-to-top:hover,
+.back-to-top:focus-visible {
+  color: var(--color-text);
 }
 
-.page-top-button:focus-visible {
+.back-to-top:focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 2px;
+}
+
+.back-to-top img {
+  display: block;
+  width: 56px;
+  height: auto;
+}
+
+.back-to-top-label {
+  display: block;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  text-align: center;
+  color: #555555;
+  text-shadow: 0 0 3px #fff, 0 0 5px #fff;
+}
+
+html:not(.js) .back-to-top {
+  display: none;
 }
 
 /* SNS */
@@ -820,29 +804,44 @@ main.page-main {
   line-height: 1.4;
 }
 
-/* ページ案内カード */
+/* ページ案内カード：PCは自己紹介と同じ content 幅。SPのみ狭めの1カラムを維持 */
 .guide-cards {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: 1fr;
   gap: var(--space-md);
 }
 
-.guide-card-link {
-  display: block;
-  padding: 1.8rem 1.2rem;
-  text-align: center;
-  color: var(--color-text);
+.guide-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
   background: var(--color-white);
   transition: border-color 0.2s, background-color 0.2s;
+  overflow: hidden;
+}
+
+.guide-card:has(.guide-card-link:hover) {
+  border-color: var(--color-cream-dark);
+  background-color: var(--color-cream);
+}
+
+.guide-card-link {
+  display: block;
+  padding: 1.8rem 1.2rem 0;
+  text-align: center;
+  color: var(--color-text);
+}
+
+/* 最新コンテンツがないカードは、ボタン下も 1.5rem で揃える */
+.guide-card:not(:has(.guide-latest:not([hidden]))) .guide-card-link {
+  padding-bottom: 1.5rem;
 }
 
 .guide-card-link:hover {
   color: var(--color-text);
   text-decoration: none;
-  border-color: var(--color-cream-dark);
-  background-color: var(--color-cream);
 }
 
 .guide-card-title {
@@ -853,7 +852,7 @@ main.page-main {
 }
 
 .guide-card-text {
-  margin: 0 0 var(--space-md);
+  margin: 0 0 1.5rem;
   font-size: 0.875rem;
   color: var(--color-text-muted);
   line-height: 1.7;
@@ -871,6 +870,87 @@ main.page-main {
 
 .guide-card-link:hover .guide-card-more {
   background-color: var(--color-text);
+}
+
+.guide-latest {
+  padding: 0 1rem 1.5rem;
+}
+
+.home-latest-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.65rem;
+}
+
+.home-latest-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.home-latest-item:hover {
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.home-latest-thumb {
+  display: block;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background-color: var(--color-cream);
+}
+
+.home-latest-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.home-latest-label {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: 0.75rem;
+  line-height: 1.45;
+  color: var(--color-text-muted);
+  text-align: left;
+}
+
+/* 説明文〜ボタン間のみ縮める（ボタン〜カテゴリー間隔は CTA 下余白で維持） */
+.page-header:has(+ .instagram-account-cta) {
+  margin-bottom: 1.25rem;
+}
+
+.instagram-account-cta {
+  margin: 0 0 var(--space-md);
+  text-align: center;
+}
+
+.instagram-account-button {
+  display: inline-block;
+  padding: 0.55rem 1.5rem;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  letter-spacing: 0.06em;
+  color: var(--color-white);
+  background-color: var(--color-accent);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius);
+  text-decoration: none;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.instagram-account-button:hover {
+  color: var(--color-white);
+  background-color: var(--color-text);
+  border-color: var(--color-text);
+  text-decoration: none;
 }
 
 /* ========================================
@@ -2602,8 +2682,24 @@ a.blog-category-button {
     order: 3;
   }
 
-  .site-nav.is-open {
+  html.js .site-header.is-nav-open .site-nav {
     display: block;
+    opacity: 1;
+  }
+
+  html.js .site-header.is-nav-open.is-nav-closing .site-nav {
+    display: block;
+    pointer-events: none;
+    animation: nav-close-fade 0.35s ease-out forwards;
+  }
+
+  body.is-nav-open,
+  body.is-nav-closing {
+    overflow: hidden;
+  }
+
+  html.js body.is-nav-closing > *:not(.site-header) {
+    pointer-events: none;
   }
 
   .nav-list {
@@ -2612,14 +2708,35 @@ a.blog-category-button {
   }
 
   .nav-list a {
-    display: block;
-    padding: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.75rem;
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 3rem;
+    padding: 0.45rem 0.85rem;
     border-bottom: 1px solid var(--color-border);
   }
 
   .nav-list a[aria-current="page"] {
     color: var(--color-accent);
     border-bottom: 2px solid var(--color-accent);
+  }
+
+  .nav-item-icon {
+    display: block;
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    object-fit: contain;
+    object-position: center;
+  }
+
+  .nav-item-label {
+    flex: 1 1 auto;
+    min-width: 0;
+    text-align: left;
   }
 
   .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(1) {
@@ -2635,7 +2752,27 @@ a.blog-category-button {
   }
 
   .guide-cards {
-    grid-template-columns: 1fr;
+    max-width: 28rem;
+    margin-inline: auto;
+  }
+
+  .home-latest-row {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+  }
+
+  .back-to-top {
+    right: 0.7rem;
+    bottom: calc(0.7rem + env(safe-area-inset-bottom, 0px));
+    width: 44px;
+  }
+
+  .back-to-top img {
+    width: 44px;
+  }
+
+  .back-to-top-label {
+    font-size: 0.6rem;
   }
 
   .deco-placeholder,
@@ -2782,37 +2919,6 @@ a.blog-category-button {
     font-size: 0.875rem;
   }
 
-  .intro-sns-card {
-    padding: var(--space-md);
-  }
-
-  .intro-sns .sns-list {
-    display: flex;
-    flex-wrap: nowrap;
-    justify-content: center;
-    gap: clamp(2rem, 14vw, 3.5rem);
-  }
-
-  .intro-sns .sns-list li {
-    flex: 0 0 auto;
-    min-width: 5.5rem;
-  }
-
-  .intro-sns .sns-link {
-    width: auto;
-    padding: var(--space-sm) var(--space-xs);
-  }
-
-  .intro-sns .sns-icon {
-    width: clamp(52px, 16vw, 64px);
-    height: clamp(52px, 16vw, 64px);
-  }
-
-  .intro-sns .sns-label {
-    font-size: 0.8125rem;
-    line-height: 1.4;
-  }
-
   .intro-dialogue {
     flex-direction: column;
     align-items: stretch;
@@ -2856,13 +2962,6 @@ a.blog-category-button {
 
   .intro-card {
     padding: var(--space-md);
-  }
-
-  .page-top-button {
-    right: var(--space-sm);
-    bottom: var(--space-sm);
-    padding: 0.5rem 0.75rem;
-    font-size: 0.75rem;
   }
 
   .blog-layout {

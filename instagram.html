@@ -2,6 +2,7 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
+  <script>document.documentElement.classList.add("js");</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-9WKCQCYGFY"></script>
@@ -19,14 +20,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=62b5">
 </head>
 <body>
   <header class="site-header">
     <div class="layout-inner header-inner">
       <p class="site-logo">
         <a href="index.html">
-          <img src="images/favicon.png" alt="" class="site-logo-icon" width="32" height="32">
+          <img src="images/favicon.png" alt="" class="site-logo-icon" width="40" height="40">
           あしたの夜明け.com
         </a>
       </p>
@@ -39,11 +40,11 @@
 
       <nav class="site-nav" id="site-nav" aria-label="メインナビゲーション">
         <ul class="nav-list">
-          <li><a href="index.html">ホーム</a></li>
-          <li><a href="instagram.html" aria-current="page">ギャラリー</a></li>
-          <li><a href="blog.html">ブログ</a></li>
-          <li><a href="works.html">制作紹介</a></li>
-          <li><a href="contact.html">お問い合わせ</a></li>
+          <li><a href="index.html"><img src="images/profile.jpg" alt="" class="nav-item-icon" width="36" height="36"><span class="nav-item-label">ホーム</span></a></li>
+          <li><a href="instagram.html" aria-current="page"><img src="images/guide/illustration.png" alt="" class="nav-item-icon" width="36" height="36"><span class="nav-item-label">ギャラリー</span></a></li>
+          <li><a href="blog.html"><img src="images/guide/blog.png" alt="" class="nav-item-icon" width="36" height="36"><span class="nav-item-label">ブログ</span></a></li>
+          <li><a href="works.html"><img src="images/guide/works.jpg" alt="" class="nav-item-icon" width="36" height="36"><span class="nav-item-label">制作紹介</span></a></li>
+          <li><a href="contact.html"><img src="images/guide/contact.jpg" alt="" class="nav-item-icon" width="36" height="36"><span class="nav-item-label">お問い合わせ</span></a></li>
         </ul>
       </nav>
     </div>
@@ -52,11 +53,15 @@
   <main class="content-inner page-main">
     <header class="page-header">
       <div class="page-deco">
-        <img src="images/guide/illustration.jpg" alt="" class="page-deco-image page-deco-image-sm" width="128" height="128">
+        <img src="images/guide/illustration.png" alt="" class="page-deco-image page-deco-image-sm" width="128" height="128">
       </div>
       <h1 class="page-title">ギャラリー</h1>
       <p class="page-lead">Instagramに投稿した作品を掲載するページです。</p>
     </header>
+
+    <p class="instagram-account-cta">
+      <a href="https://www.instagram.com/ashitanoyoakedotcom/" class="instagram-account-button" target="_blank" rel="noopener noreferrer">Instagramアカウントを見る</a>
+    </p>
 
     <div class="instagram-gallery-wrap" data-instagram-gallery>
       <nav class="instagram-categories" aria-label="Instagramカテゴリー" hidden>
@@ -69,9 +74,6 @@
       </nav>
     </div>
 
-    <p class="section-link">
-      <a href="https://www.instagram.com/ashitanoyoakedotcom/" target="_blank" rel="noopener noreferrer">Instagramアカウントを見る→</a>
-    </p>
   </main>
 
   <footer class="site-footer">
@@ -97,10 +99,15 @@
     </div>
   </div>
 
-  <button class="page-top-button" type="button" aria-label="ページトップへ戻る">↑ Top</button>
+    <button class="back-to-top" type="button" data-back-to-top aria-label="ページトップへ戻る" aria-hidden="true" tabindex="-1">
+    <img src="images/back-to-top.png" alt="" width="197" height="514" decoding="async">
+    <span class="back-to-top-label">TOP</span>
+  </button>
 
-  <script src="script.js"></script>
-  <script src="js/instagram-classifications.js"></script>
-  <script src="js/instagram-gallery.js"></script>
+  <script src="script.js?v=62b3"></script>
+  <script src="js/site-nav.js?v=62b3"></script>
+  <script src="js/back-to-top.js?v=62b3"></script>
+  <script src="js/instagram-classifications.js?v=62b3"></script>
+  <script src="js/instagram-gallery.js?v=62b3"></script>
 </body>
 </html>
