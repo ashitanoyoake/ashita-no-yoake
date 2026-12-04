@@ -330,6 +330,7 @@ main.page-main {
   overflow: hidden;
   border-radius: var(--radius);
   box-shadow: none;
+  /* アニメーション実装前と同じ表示比率 */
   aspect-ratio: 1024 / 360;
 }
 
@@ -339,6 +340,205 @@ main.page-main {
   height: 100%;
   object-fit: cover;
   object-position: center bottom;
+}
+
+/* ========================================
+   ホーム：ヒーローアニメーション
+   ======================================== */
+.hero-anim {
+  position: relative;
+  isolation: isolate;
+  background-color: #199cf2;
+}
+
+.hero-anim__fallback {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+}
+
+.hero-anim.is-ready .hero-anim__fallback {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/*
+  内部ステージは 1800×945 座標系を維持し、横幅100%・下端基準で配置。
+  外側（1024/360）より高いため、上部の青空だけがクリップされる。
+*/
+.hero-anim__stage {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  aspect-ratio: 1800 / 945;
+  height: auto;
+  z-index: 2;
+  overflow: hidden;
+}
+
+.hero-anim__stage[hidden] {
+  display: none !important;
+}
+
+.hero-anim.is-ready .hero-anim__stage {
+  display: block !important;
+}
+
+.hero-anim__layer,
+.hero-anim__cape-frame,
+.hero-anim__clouds-track img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
+.hero-anim__layer,
+.hero-anim__cape-stack,
+.hero-anim__clouds {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-anim__sky {
+  z-index: 1;
+}
+
+.hero-anim__clouds {
+  z-index: 2;
+  overflow: hidden;
+}
+
+.hero-anim__clouds-track {
+  display: flex;
+  width: 200%;
+  height: 100%;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+}
+
+.hero-anim__clouds-track img {
+  flex: 0 0 50%;
+  width: 50%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left center;
+}
+
+.hero-anim.is-active .hero-anim__clouds-track {
+  animation: hero-clouds-scroll 120s linear infinite;
+}
+
+.hero-anim__character {
+  z-index: 3;
+}
+
+.hero-anim__cape-stack {
+  z-index: 4;
+}
+
+.hero-anim__cape-frame {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+.hero-anim__cape-frame.is-active {
+  opacity: 1;
+}
+
+.hero-anim__plant {
+  z-index: 5;
+  transform-origin: 50% 100%;
+  will-change: transform;
+}
+
+.hero-anim__plant--left {
+  z-index: 5;
+  /* 内容 bbox 中心 x=1049 / 1800, 根元は下端 */
+  transform-origin: 58.28% 100%;
+}
+
+.hero-anim__plant--right {
+  z-index: 6;
+  /* 内容 bbox 中心 x=1613 / 1800, 根元は下端 */
+  transform-origin: 89.61% 100%;
+}
+
+.hero-anim.is-active .hero-anim__plant--left {
+  animation: hero-plant-sway-left 4.8s ease-in-out infinite;
+}
+
+.hero-anim.is-active .hero-anim__plant--right {
+  animation: hero-plant-sway-right 5.6s ease-in-out infinite;
+}
+
+@keyframes hero-clouds-scroll {
+  /* track を左へずらした状態から 0 へ戻す = 画面上は右方向へ流れる */
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes hero-plant-sway-left {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(1.5deg);
+  }
+  75% {
+    transform: rotate(-1.5deg);
+  }
+}
+
+@keyframes hero-plant-sway-right {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-2deg);
+  }
+  75% {
+    transform: rotate(2deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-anim.is-active .hero-anim__clouds-track,
+  .hero-anim.is-active .hero-anim__plant--left,
+  .hero-anim.is-active .hero-anim__plant--right {
+    animation: none !important;
+  }
+
+  .hero-anim.is-ready .hero-anim__fallback {
+    position: relative;
+    inset: auto;
+    opacity: 1;
+    pointer-events: auto;
+    object-fit: cover;
+    object-position: center bottom;
+  }
+
+  .hero-anim.is-ready .hero-anim__stage {
+    display: none !important;
+  }
 }
 
 .hero-visual-wrap {

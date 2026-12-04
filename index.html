@@ -95,15 +95,87 @@
       <h1 class="visually-hidden">あしたの夜明け.com</h1>
 
       <section class="hero home-hero" aria-label="メインビジュアル">
-        <!-- メインビジュアル: images/main-visual.jpg を差し替えるだけで反映されます -->
-        <div class="hero-visual-wrap">
+        <div class="hero-visual-wrap hero-anim" data-hero-anim>
           <img
-            src="images/main-visual.jpg"
+            src="images/hero-animation/cape_01.png"
             alt="青空の下、丘の上で赤いマントをはおった少年が遠くを見つめているイラスト"
-            class="hero-visual"
-            width="1024"
-            height="682"
+            class="hero-visual hero-anim__fallback"
+            width="1800"
+            height="945"
+            decoding="async"
           >
+          <div class="hero-anim__stage" hidden>
+            <img
+              class="hero-anim__layer hero-anim__sky"
+              src="images/hero-animation/cape_014.png"
+              alt=""
+              width="1800"
+              height="945"
+              decoding="async"
+              draggable="false"
+            >
+            <div class="hero-anim__clouds" aria-hidden="true">
+              <div class="hero-anim__clouds-track">
+                <img
+                  src="images/hero-animation/cape_015.png"
+                  alt=""
+                  width="3600"
+                  height="945"
+                  decoding="async"
+                  draggable="false"
+                >
+                <img
+                  src="images/hero-animation/cape_015.png"
+                  alt=""
+                  width="3600"
+                  height="945"
+                  decoding="async"
+                  draggable="false"
+                >
+              </div>
+            </div>
+            <img
+              class="hero-anim__layer hero-anim__character"
+              src="images/hero-animation/cape_017.png"
+              alt=""
+              width="1800"
+              height="945"
+              decoding="async"
+              draggable="false"
+            >
+            <div class="hero-anim__cape-stack" aria-hidden="true">
+              <img class="hero-anim__cape-frame is-active" src="images/hero-animation/cape_02.png" alt="" width="1800" height="945" decoding="async" draggable="false">
+              <img class="hero-anim__cape-frame" src="images/hero-animation/cape_03.png" alt="" width="1800" height="945" decoding="async" draggable="false">
+              <img class="hero-anim__cape-frame" src="images/hero-animation/cape_04.png" alt="" width="1800" height="945" decoding="async" draggable="false">
+              <img class="hero-anim__cape-frame" src="images/hero-animation/cape_05.png" alt="" width="1800" height="945" decoding="async" draggable="false">
+              <img class="hero-anim__cape-frame" src="images/hero-animation/cape_06.png" alt="" width="1800" height="945" decoding="async" draggable="false">
+              <img class="hero-anim__cape-frame" src="images/hero-animation/cape_07.png" alt="" width="1800" height="945" decoding="async" draggable="false">
+              <img class="hero-anim__cape-frame" src="images/hero-animation/cape_08.png" alt="" width="1800" height="945" decoding="async" draggable="false">
+              <img class="hero-anim__cape-frame" src="images/hero-animation/cape_09.png" alt="" width="1800" height="945" decoding="async" draggable="false">
+              <img class="hero-anim__cape-frame" src="images/hero-animation/cape_010.png" alt="" width="1800" height="945" decoding="async" draggable="false">
+              <img class="hero-anim__cape-frame" src="images/hero-animation/cape_011.png" alt="" width="1800" height="945" decoding="async" draggable="false">
+              <img class="hero-anim__cape-frame" src="images/hero-animation/cape_012.png" alt="" width="1800" height="945" decoding="async" draggable="false">
+              <img class="hero-anim__cape-frame" src="images/hero-animation/cape_013.png" alt="" width="1800" height="945" decoding="async" draggable="false">
+            </div>
+            <img
+              class="hero-anim__layer hero-anim__plant hero-anim__plant--left"
+              src="images/hero-animation/cape_018.png"
+              alt=""
+              width="1800"
+              height="945"
+              decoding="async"
+              draggable="false"
+            >
+            <img
+              class="hero-anim__layer hero-anim__plant hero-anim__plant--right"
+              src="images/hero-animation/cape_019.png"
+              alt=""
+              width="1800"
+              height="945"
+              decoding="async"
+              draggable="false"
+            >
+          </div>
         </div>
       </section>
 
@@ -202,5 +274,6 @@
   <button class="page-top-button" type="button" aria-label="ページトップへ戻る">↑ Top</button>
 
   <script src="script.js"></script>
+  <script src="js/hero-animation.js" defer></script>
 </body>
 </html>
