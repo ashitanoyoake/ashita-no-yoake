@@ -373,18 +373,13 @@ main.page-main {
   object-position: center bottom;
 }
 
-.hero-anim.is-ready .hero-anim__fallback {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  opacity: 0;
-  pointer-events: none;
-}
-
 /*
   内部ステージは 1800×945 座標系を維持し、横幅100%・下端基準で配置。
   外側（1024/360）より高いため、上部の青空だけがクリップされる。
-  is-ready まではフォールバック（完成静止画）の下に置き、不完全なレイヤー露出を防ぐ。
+
+  is-prepared: fallback の下で実描画・GPU 合成を済ませる（Safari の初回チラつき対策）
+  is-ready: fallback を隠し、静止状態のステージを表に出す
+  is-active: その後に雲・草・マントの動きを開始
 */
 .hero-anim__stage {
   position: absolute;
@@ -403,6 +398,28 @@ main.page-main {
 
 .hero-anim__stage[hidden] {
   display: none !important;
+}
+
+.hero-anim.is-prepared .hero-anim__stage {
+  display: block !important;
+  opacity: 1;
+  visibility: visible;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.hero-anim.is-prepared:not(.is-ready) .hero-anim__fallback {
+  position: relative;
+  z-index: 3;
+  opacity: 1;
+}
+
+.hero-anim.is-ready .hero-anim__fallback {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0;
+  pointer-events: none;
 }
 
 .hero-anim.is-ready .hero-anim__stage {
@@ -549,17 +566,20 @@ main.page-main {
     animation: none !important;
   }
 
+  .hero-anim.is-prepared .hero-anim__stage,
+  .hero-anim.is-ready .hero-anim__stage {
+    display: none !important;
+  }
+
+  .hero-anim.is-prepared .hero-anim__fallback,
   .hero-anim.is-ready .hero-anim__fallback {
     position: relative;
     inset: auto;
+    z-index: 3;
     opacity: 1;
     pointer-events: auto;
     object-fit: cover;
     object-position: center bottom;
-  }
-
-  .hero-anim.is-ready .hero-anim__stage {
-    display: none !important;
   }
 }
 
@@ -2747,7 +2767,7 @@ a.blog-category-button {
   html.js .site-header.is-nav-open.is-nav-closing .site-nav {
     display: block;
     pointer-events: none;
-    animation: nav-close-fade 0.35s ease-out forwards;
+    animation: nav-close-fade 0.15s ease-out forwards;
   }
 
   body.is-nav-open,

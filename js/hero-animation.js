@@ -4,7 +4,7 @@
  * - 雲・草: CSS アニメーション（is-active 時のみ）。雲は -25% 位相で静止画と一致
  * - 草: 根元支点の rotate 振り子（左右同期 ±2deg / 7s）
  * - prefers-reduced-motion / 読み込み失敗時は fallback.png 静止画
- * - 全レイヤーの load+decode と初期マント描画後にのみ is-ready へ切替
+ * - is-prepared → is-ready（静止切替）→ is-active（動き開始）の順でチラつきを防ぐ
  */
 (function initHeroAnimation() {
   const root = document.querySelector("[data-hero-anim]");
@@ -43,7 +43,7 @@
 
   function showFallbackOnly() {
     revealToken += 1;
-    root.classList.remove("is-ready", "is-active");
+    root.classList.remove("is-prepared", "is-ready", "is-active");
     stage.hidden = true;
     stopCape();
     resetCloudPhase(false);
@@ -130,6 +130,21 @@
     lastFrameAt = 0;
   }
 
+  function waitAnimationFrames(count) {
+    return new Promise((resolve) => {
+      let left = count;
+      function step() {
+        left -= 1;
+        if (left <= 0) {
+          resolve();
+          return;
+        }
+        window.requestAnimationFrame(step);
+      }
+      window.requestAnimationFrame(step);
+    });
+  }
+
   function preload(img) {
     if (img.complete && img.naturalWidth > 0) {
       return Promise.resolve(img);
@@ -158,8 +173,29 @@
   }
 
   /**
-   * フォールバックの下でステージを準備し、1フレーム描画後に切替する。
-   * stage が fallback より前面に出てマント無しキャラが一瞬見えるのを防ぐ。
+   * Safari 等で decode 後も GPU アップロードが遅れる場合があるため、
+   * createImageBitmap で一度展開してウォームアップする。
+   */
+  function warmDecodedImage(img) {
+    if (typeof createImageBitmap !== "function") {
+      return Promise.resolve(img);
+    }
+    return createImageBitmap(img)
+      .then((bitmap) => {
+        bitmap.close();
+        return img;
+      })
+      .catch(() => img);
+  }
+
+  function layersAreReady() {
+    return layerImages.every((img) => img.complete && img.naturalWidth > 0);
+  }
+
+  /**
+   * 1) fallback の下でステージを実描画（is-prepared）
+   * 2) 静止画のまま表に出す（is-ready）
+   * 3) 次フレームで動きを開始（is-active）
    */
   function revealStageWhenPainted() {
     if (reduceMotion.matches) {
@@ -172,32 +208,44 @@
 
     paintCape(INITIAL_CAPE_INDEX);
     stage.hidden = false;
+    root.classList.add("is-prepared");
 
-    window.requestAnimationFrame(() => {
-      window.requestAnimationFrame(() => {
+    waitAnimationFrames(2)
+      .then(() => {
         if (token !== revealToken || reduceMotion.matches) {
-          return;
+          return null;
         }
         const initialCape = capeFrames[INITIAL_CAPE_INDEX];
         if (
           !(
             initialCape &&
             initialCape.classList.contains("is-active") &&
-            initialCape.naturalWidth > 0
+            initialCape.naturalWidth > 0 &&
+            layersAreReady()
           )
         ) {
           showFallbackOnly();
+          return null;
+        }
+        /* 静止状態でフォールバックと入れ替え（この時点では is-active にしない） */
+        root.classList.add("is-ready");
+        return waitAnimationFrames(2);
+      })
+      .then((ok) => {
+        if (ok === null || token !== revealToken || reduceMotion.matches) {
           return;
         }
-        root.classList.add("is-ready");
+        if (!root.classList.contains("is-ready")) {
+          return;
+        }
         updatePlayback();
       });
-    });
   }
 
   const preloadTargets = fallback ? [fallback, ...layerImages] : layerImages;
 
   Promise.all(preloadTargets.map(preload))
+    .then((images) => Promise.all(images.map(warmDecodedImage)))
     .then(() => {
       revealStageWhenPainted();
     })

@@ -7,7 +7,7 @@
   }
 
   const mq = window.matchMedia("(max-width: 768px)");
-  const CLOSE_MS = 350;
+  const CLOSE_MS = 150;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   let open = false;
   let closing = false;
