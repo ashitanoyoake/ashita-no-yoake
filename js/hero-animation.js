@@ -1,7 +1,7 @@
 /**
  * ホームヒーローアニメーション（hero-animation-v2）
- * - マント: cape-01〜12 / 160ms（1.92s ループ）
- * - 雲・草: CSS アニメーション（is-active 時のみ）
+ * - マント: cape-01〜12 / 160ms（1.92s ループ）。初期コマは fallback に合わせ cape-06
+ * - 雲・草: CSS アニメーション（is-active 時のみ）。雲は -25% 位相で静止画と一致
  * - 草: 根元支点の rotate 振り子（左右同期 ±2deg / 7s）
  * - prefers-reduced-motion / 読み込み失敗時は fallback.png 静止画
  * - 全レイヤーの load+decode と初期マント描画後にのみ is-ready へ切替
@@ -26,9 +26,14 @@
   }
 
   const FRAME_MS = 160;
+  /* fallback.png のマント位置に相当する初期コマ（cape-06 = index 5） */
+  const INITIAL_CAPE_INDEX = 5;
+  /* 雲ループ 120s の中点。fallback の -25% 位相と一致させる */
+  const CLOUD_PHASE_DELAY = "-60s";
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const cloudsTrack = root.querySelector(".hero-anim__clouds-track");
 
-  let frameIndex = 0;
+  let frameIndex = INITIAL_CAPE_INDEX;
   let rafId = 0;
   let lastFrameAt = 0;
   let running = false;
@@ -41,13 +46,33 @@
     root.classList.remove("is-ready", "is-active");
     stage.hidden = true;
     stopCape();
+    resetCloudPhase(false);
+  }
+
+  function resetCloudPhase(active) {
+    if (!cloudsTrack) {
+      return;
+    }
+    if (!active) {
+      cloudsTrack.style.removeProperty("animation");
+      cloudsTrack.style.removeProperty("animation-delay");
+      return;
+    }
+    /* いったん切ってから遅延付きで付け直し、開始位相を中点に固定する */
+    cloudsTrack.style.animation = "none";
+    void cloudsTrack.offsetWidth;
+    cloudsTrack.style.removeProperty("animation");
+    cloudsTrack.style.animationDelay = CLOUD_PHASE_DELAY;
   }
 
   function setActive(active) {
+    const wasActive = root.classList.contains("is-active");
     root.classList.toggle("is-active", active);
-    if (active) {
+    if (active && !wasActive) {
+      resetCloudPhase(true);
       startCape();
-    } else {
+    } else if (!active && wasActive) {
+      resetCloudPhase(false);
       stopCape();
     }
   }
@@ -145,7 +170,7 @@
     const token = revealToken + 1;
     revealToken = token;
 
-    paintCape(0);
+    paintCape(INITIAL_CAPE_INDEX);
     stage.hidden = false;
 
     window.requestAnimationFrame(() => {
@@ -153,8 +178,14 @@
         if (token !== revealToken || reduceMotion.matches) {
           return;
         }
-        const firstCape = capeFrames[0];
-        if (!(firstCape && firstCape.classList.contains("is-active") && firstCape.naturalWidth > 0)) {
+        const initialCape = capeFrames[INITIAL_CAPE_INDEX];
+        if (
+          !(
+            initialCape &&
+            initialCape.classList.contains("is-active") &&
+            initialCape.naturalWidth > 0
+          )
+        ) {
           showFallbackOnly();
           return;
         }

@@ -446,7 +446,11 @@ main.page-main {
   width: 200%;
   height: 100%;
   will-change: transform;
-  transform: translate3d(0, 0, 0);
+  /*
+    fallback.png の雲は left-1800 タイルを 900px（トラック -25%）ずらした位置。
+    静止時もアニメ開始時も同じ位相に合わせ、切替の飛びを防ぐ。
+  */
+  transform: translate3d(-25%, 0, 0);
 }
 
 .hero-anim__clouds-track img {
@@ -458,7 +462,8 @@ main.page-main {
 }
 
 .hero-anim.is-active .hero-anim__clouds-track {
-  animation: hero-clouds-scroll 120s linear infinite;
+  /* duration delay: 120s 周期の中点から開始し、初期 -25% を維持したまま右方向へ */
+  animation: hero-clouds-scroll 120s linear -60s infinite;
 }
 
 .hero-anim__character {
