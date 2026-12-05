@@ -7,7 +7,7 @@
       "slug": "コンテンツルーム",
       "status": "公開",
       "publishedAt": "2026-12-05",
-      "category": "",
+      "category": "Webアプリケーション",
       "summary": "複数のWebサイトのコンテンツを一元管理するために独自開発したコンテンツ管理システム（CMS）です。",
       "featuredImage": "/images/posts/36a689e1.png",
       "additionalImages": [
@@ -35,7 +35,7 @@
         "pc",
         "phone"
       ],
-      "updatedAt": "2026-12-05T12:59:43.146Z"
+      "updatedAt": "2026-12-05T13:00:28.127Z"
     },
     {
       "id": 2,
