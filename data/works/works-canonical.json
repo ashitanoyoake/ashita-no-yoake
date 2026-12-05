@@ -9,10 +9,10 @@
       "publishedAt": "2026-12-05",
       "category": "個人サイト",
       "summary": "イラストや映画の感想、日常の記録などを発信する個人サイトです。オリジナルイラストを取り入れたデザインをはじめ、サイトの構築からコンテンツ管理、自動公開の仕組みまで制作しています。",
-      "featuredImage": "/images/posts/1f7e4428.png",
+      "featuredImage": "/images/posts/b4013948.png",
       "additionalImages": [
-        "/images/posts/e470d7a6.png",
-        "/images/posts/cfba5c71.png"
+        "/images/posts/4b32b878.png",
+        "/images/posts/236673da.png"
       ],
       "producedAt": "2026-12-05",
       "productionInfo": {
@@ -30,12 +30,12 @@
           "text": "イラストや趣味、日々の出来事を発信する個人サイトです。\nオリジナルイラストを取り入れたデザインと、トップページのアニメーションで、自分らしい世界観を表現しています。\nInstagramとの連携や、自作のコンテンツ管理システム「コンテンツルーム」による記事・画像管理、自動公開の仕組みも構築しています。\nデザインから開発・運用まで一貫して手がけ、少しずつ改良を重ねています。"
         }
       ],
-      "featuredImageDisplayKind": "normal",
+      "featuredImageDisplayKind": "pc",
       "additionalImageDisplayKinds": [
         "pc",
         "phone"
       ],
-      "updatedAt": "2026-12-05T12:28:38.229Z",
+      "updatedAt": "2026-12-05T12:37:18.135Z",
       "externalLink": "https://ashitanoyoake.com/"
     }
   ]
