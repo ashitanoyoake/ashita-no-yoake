@@ -2,6 +2,42 @@
   "schemaVersion": 1,
   "works": [
     {
+      "id": 3,
+      "title": "コンテンツルーム",
+      "slug": "コンテンツルーム",
+      "status": "公開",
+      "publishedAt": "2026-12-05",
+      "category": "",
+      "summary": "複数のWebサイトのコンテンツを一元管理するために独自開発したコンテンツ管理システム（CMS）です。",
+      "featuredImage": "/images/posts/36a689e1.png",
+      "additionalImages": [
+        "/images/posts/46a5140a.png",
+        "/images/posts/9fb62bb6.png"
+      ],
+      "producedAt": "2026-12-05",
+      "productionInfo": {
+        "scope": [
+          "企画・デザイン・設計・開発・運用"
+        ],
+        "techStack": [
+          "React / TypeScript / Vite / Cloudflare Pages・Workers・D1・R2 / GitHub API"
+        ]
+      },
+      "contentBlocks": [
+        {
+          "id": "block-1796475476222-6",
+          "type": "paragraph",
+          "text": "Webサイトの更新を手軽に行えるよう、独自に開発したコンテンツ管理システムです。\nブログや制作紹介、画像、サイト設定などを一元管理し、コンテンツの公開から公開サイトへの反映までを自動化しています。\nパソコンやスマートフォンから利用でき、複数のWebサイトを管理できる仕組みを構築しています。"
+        }
+      ],
+      "featuredImageDisplayKind": "normal",
+      "additionalImageDisplayKinds": [
+        "pc",
+        "phone"
+      ],
+      "updatedAt": "2026-12-05T12:59:43.146Z"
+    },
+    {
       "id": 2,
       "title": "おつまみ日記！",
       "slug": "おつまみ日記！",
@@ -29,11 +65,6 @@
           "type": "paragraph",
           "text": "妻のイラスト活動を紹介するために制作したWebサイトです。\nオリジナルキャラクターやイラストの魅力を引き立てる、柔らかく親しみやすいデザインに仕上げました。\nInstagramとの連携や、自作のコンテンツ管理システム「コンテンツルーム」を導入し、妻自身で記事や画像を管理・更新できる仕組みを構築しています。"
         }
-      ],
-      "featuredImageDisplayKind": "normal",
-      "additionalImageDisplayKinds": [
-        "pc",
-        "phone"
       ],
       "updatedAt": "2026-12-05T12:47:26.564Z",
       "externalLink": "https://otsumaminikki.com/"
