@@ -895,13 +895,6 @@ html:not(.js) .back-to-top {
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
   background: var(--color-white);
-  transition: border-color 0.2s, background-color 0.2s;
-  overflow: hidden;
-}
-
-.guide-card:has(.guide-card-link:hover) {
-  border-color: var(--color-cream-dark);
-  background-color: var(--color-cream);
 }
 
 .guide-card-link {
@@ -921,11 +914,16 @@ html:not(.js) .back-to-top {
   text-decoration: none;
 }
 
+.guide-card-link:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
 .guide-card-title {
   font-family: var(--font-display);
   font-size: 1.2rem;
-  font-weight: 400;
   margin-bottom: var(--space-xs);
+  font-weight: 400;
 }
 
 .guide-card-text {
@@ -942,11 +940,10 @@ html:not(.js) .back-to-top {
   color: var(--color-white);
   background-color: var(--color-accent);
   border-radius: var(--radius);
-  transition: background-color 0.2s;
-}
-
-.guide-card-link:hover .guide-card-more {
-  background-color: var(--color-text);
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .guide-latest {
@@ -966,6 +963,11 @@ html:not(.js) .back-to-top {
   min-width: 0;
   color: var(--color-text);
   text-decoration: none;
+  border-radius: var(--radius);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    color 0.2s ease;
 }
 
 .home-latest-item:hover {
@@ -973,12 +975,20 @@ html:not(.js) .back-to-top {
   text-decoration: none;
 }
 
+.home-latest-item:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
 .home-latest-thumb {
   display: block;
-  aspect-ratio: 1 / 1;
   overflow: hidden;
+  aspect-ratio: 1 / 1;
   border-radius: var(--radius);
   background-color: var(--color-cream);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .home-latest-thumb img {
@@ -986,6 +996,34 @@ html:not(.js) .back-to-top {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
+}
+
+/*
+  ホーム制作紹介のみ：横長サムネ向けに 16:10 領域へ変更し、
+  contain で全体表示。ギャラリー / ブログ / 一覧・詳細には影響させない。
+*/
+[data-home-latest="works"] .home-latest-item {
+  gap: 0.5rem; /* 画像〜タイトル約 8px */
+}
+
+[data-home-latest="works"] .home-latest-thumb {
+  aspect-ratio: 16 / 10;
+  border: 1px solid #e8e2d8;
+  box-shadow: none;
+}
+
+[data-home-latest="works"] .home-latest-thumb img {
+  object-fit: contain;
+}
+
+/* ホームギャラリーのみ：3件まわりの余白と画像間隔 */
+[data-home-latest="gallery"] {
+  padding: 0.75rem 1.25rem 1.5rem;
+}
+
+[data-home-latest="gallery"] .home-latest-row {
+  gap: 1rem; /* PC 約 16px */
 }
 
 .home-latest-label {
@@ -997,6 +1035,48 @@ html:not(.js) .back-to-top {
   line-height: 1.45;
   color: var(--color-text-muted);
   text-align: left;
+}
+
+/* ホーム案内のみ：カード全体ホバーはせず、操作要素ごとに反応（タッチは除外） */
+@media (hover: hover) and (pointer: fine) {
+  .guide-card-more:hover {
+    background-color: var(--color-text);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    transform: scale(1.02);
+  }
+
+  [data-home-latest="gallery"] .home-latest-item:hover .home-latest-thumb {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    transform: scale(1.02);
+  }
+
+  [data-home-latest="blog"] .home-latest-item:hover,
+  [data-home-latest="works"] .home-latest-item:hover {
+    transform: translateY(-3px);
+  }
+
+  [data-home-latest="blog"] .home-latest-item:hover .home-latest-thumb,
+  [data-home-latest="works"] .home-latest-item:hover .home-latest-thumb {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .guide-card-more,
+  .home-latest-item,
+  .home-latest-thumb {
+    transition: none;
+  }
+
+  .guide-card-more:hover,
+  [data-home-latest="gallery"] .home-latest-item:hover .home-latest-thumb,
+  [data-home-latest="blog"] .home-latest-item:hover,
+  [data-home-latest="works"] .home-latest-item:hover,
+  [data-home-latest="blog"] .home-latest-item:hover .home-latest-thumb,
+  [data-home-latest="works"] .home-latest-item:hover .home-latest-thumb {
+    box-shadow: none;
+    transform: none;
+  }
 }
 
 /* 説明文〜ボタン間のみ縮める（ボタン〜カテゴリー間隔は CTA 下余白で維持） */
@@ -2836,6 +2916,14 @@ a.blog-category-button {
   .home-latest-row {
     grid-template-columns: repeat(3, 1fr);
     gap: 0.5rem;
+  }
+
+  [data-home-latest="gallery"] {
+    padding: 0.65rem 1rem 1.35rem;
+  }
+
+  [data-home-latest="gallery"] .home-latest-row {
+    gap: 0.7rem; /* SP 約 11px */
   }
 
   .back-to-top {
