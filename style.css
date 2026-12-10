@@ -2819,6 +2819,71 @@ a.blog-category-button {
   margin: 0;
 }
 
+.footer-links {
+  margin: 0.85rem 0 0;
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  line-height: 1.5;
+}
+
+.footer-links a {
+  display: inline-block;
+  padding: 0.4rem 0.35rem;
+  color: #bbbbbb;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.footer-links a:hover {
+  color: #999999;
+}
+
+/* ========================================
+   プライバシーポリシー
+   ======================================== */
+.page-header:has(+ .privacy-body) {
+  margin-bottom: 1.75rem;
+}
+
+.privacy-body {
+  margin: 0 auto 3rem;
+  max-width: 36em;
+  font-size: 0.875rem;
+  line-height: 1.9;
+  color: var(--color-text);
+}
+
+.privacy-body h2 {
+  margin: 2rem 0 0.85rem;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: var(--color-text);
+}
+
+.privacy-body p {
+  margin: 0 0 1.1rem;
+}
+
+.privacy-body ul {
+  margin: 0 0 1.1rem;
+  padding-left: 1.25rem;
+}
+
+.privacy-body li {
+  margin: 0 0 0.45rem;
+}
+
+.privacy-body a {
+  color: var(--color-accent);
+  overflow-wrap: anywhere;
+}
+
+.privacy-body a:hover {
+  text-decoration: none;
+}
+
 /* ========================================
    レスポンシブ（768px以下）
    ======================================== */

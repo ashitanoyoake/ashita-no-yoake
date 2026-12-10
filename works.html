@@ -4,14 +4,25 @@
   <meta charset="UTF-8">
   <script>document.documentElement.classList.add("js");</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-9WKCQCYGFY"></script>
+  <!-- Google tag (gtag.js): production host only -->
   <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
+    (function () {
+      var host = window.location.hostname;
+      if (host !== "ashitanoyoake.com" && host !== "www.ashitanoyoake.com") {
+        return;
+      }
 
-    gtag('config', 'G-9WKCQCYGFY');
+      var loader = document.createElement("script");
+      loader.async = true;
+      loader.src = "https://www.googletagmanager.com/gtag/js?id=G-9WKCQCYGFY";
+      document.head.appendChild(loader);
+
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      window.gtag = gtag;
+      gtag("js", new Date());
+      gtag("config", "G-9WKCQCYGFY");
+    })();
   </script>
   <link rel="icon" href="images/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
@@ -21,7 +32,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=62b5">
+  <link rel="stylesheet" href="style.css?v=67pp">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="あしたの夜明け.com">
   <meta property="og:title" content="制作紹介・Web制作 | あしたの夜明け.com">
@@ -87,6 +98,7 @@
     <div class="layout-inner footer-inner">
       <p class="footer-brand">あしたの夜明け.com</p>
       <p class="footer-copy">&copy; 2026 あしたの夜明け.com</p>
+      <p class="footer-links"><a href="/privacy.html">プライバシーポリシー</a></p>
     </div>
   </footer>
 
