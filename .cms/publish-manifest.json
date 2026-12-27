@@ -2,6 +2,7 @@
   "siteId": "ashitanoyoake",
   "managedPaths": [
     "data/posts/posts-index.json",
+    "data/watching/viewing-records.json",
     "data/works/works-canonical.json",
     "data/works/works-index.json",
     "images/posts/125cff84.png",
@@ -19,5 +20,5 @@
     "works/おつまみ日記！.html",
     "works/コンテンツルーム.html"
   ],
-  "updatedAt": "2026-12-10T08:42:06.166Z"
+  "updatedAt": "2026-12-27T07:12:26.108Z"
 }
